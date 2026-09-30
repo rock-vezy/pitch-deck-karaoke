@@ -1,7 +1,13 @@
 export const CATEGORIES = ['startup', 'conspiracy', 'business'];
 
-export function newGame(decks) {
-  return { pool: decks.map(d => d.id), turns: [], winner: null };
+const ROOM_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I or O, too easy to misread
+
+export function roomCode(rng = Math.random) {
+  return Array.from({ length: 4 }, () => ROOM_LETTERS[Math.floor(rng() * ROOM_LETTERS.length)]).join('');
+}
+
+export function newGame(decks, rng = Math.random) {
+  return { room: roomCode(rng), pool: decks.map(d => d.id), turns: [], winner: null };
 }
 
 function shuffle(arr, rng) {
@@ -31,11 +37,11 @@ export function deal(state, decks, rng = Math.random, avoid = []) {
   return hand;
 }
 
-export function completeTurn(state, presenter, deckId) {
+export function completeTurn(state, presenter, deckId, roundId = null) {
   return {
     ...state,
     pool: state.pool.filter(id => id !== deckId),
-    turns: [...state.turns, { presenter, deckId }],
+    turns: [...state.turns, { presenter, deckId, roundId }],
   };
 }
 

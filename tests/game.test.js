@@ -56,7 +56,7 @@ test('deal reuses avoided ids only to fill a short hand', () => {
 test('completeTurn removes the deck and records the presenter', () => {
   const g = completeTurn(newGame(decks), 'Sam', 'c2');
   assert.ok(!g.pool.includes('c2'));
-  assert.deepEqual(g.turns, [{ presenter: 'Sam', deckId: 'c2' }]);
+  assert.deepEqual(g.turns, [{ presenter: 'Sam', deckId: 'c2', roundId: null }]);
 });
 
 test('crown toggles the winner', () => {
@@ -64,4 +64,13 @@ test('crown toggles the winner', () => {
   g = crown(g, 0);
   assert.equal(g.winner, 0);
   assert.equal(crown(g, 0).winner, null);
+});
+
+test('newGame gets a 4-letter room code', () => {
+  assert.match(newGame(decks).room, /^[A-Z]{4}$/);
+});
+
+test('completeTurn keeps the voting round id', () => {
+  const g = completeTurn(newGame(decks), 'Sam', 'c2', 'r1');
+  assert.deepEqual(g.turns, [{ presenter: 'Sam', deckId: 'c2', roundId: 'r1' }]);
 });

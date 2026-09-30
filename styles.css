@@ -51,6 +51,31 @@ input.name { font: inherit; font-size: 22px; padding: 12px 16px; border-radius: 
 .tile.won { border-color: var(--accent); background: #ffcc0026; }
 .tile.won b::before { content: "👑 "; }
 
+/* voting + scoreboard */
+.join { display: flex; align-items: center; gap: 16px; text-align: left; background: #ffffff10; padding: 14px 18px; border-radius: 14px; }
+.join p { margin: 0; color: var(--muted); line-height: 1.5; }
+.join b { color: var(--fg); word-break: break-all; }
+.qr { background: #fff; padding: 8px; border-radius: 8px; line-height: 0; }
+.qr img, .qr canvas { display: block; }
+.tally { font: 28px "Bungee", Impact, sans-serif; color: var(--accent); margin: 0; font-variant-numeric: tabular-nums; }
+.result { font-size: 22px; margin: 0; }
+.result b { font: 34px "Bungee", Impact, sans-serif; color: var(--accent); }
+.board-list { list-style: none; margin: 0; padding: 0; width: min(720px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.board-list li { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; background: #ffffff12; text-align: left; border: 3px solid transparent; }
+.board-list li.won { border-color: var(--accent); background: #ffcc0026; }
+.board-list .rank { font: 22px "Bungee", Impact, sans-serif; color: var(--muted); }
+.board-list .who { min-width: 0; } .board-list .who b { display: block; font-size: 22px; } .board-list .who span { color: var(--muted); }
+.board-list li.won .who b::before { content: "👑 "; }
+.board-list .avg { font: 30px "Bungee", Impact, sans-serif; color: var(--accent); font-variant-numeric: tabular-nums; }
+.board-list .n { color: var(--muted); font-size: 14px; }
+.logo.small { font-size: clamp(30px, 9vw, 48px); }
+.wait { font-size: 22px; margin: 0; }
+.scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: min(420px, 100%); }
+.score { font: 28px "Bungee", Impact, sans-serif; aspect-ratio: 1; border-radius: 14px; border: 3px solid #ffffff40; background: #ffffff14; color: var(--fg); cursor: pointer; }
+.score.on { background: var(--accent); color: #222; border-color: #fff; transform: scale(1.06); }
+.score:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+body.voter { overflow: auto; }
+
 /* ---------- presentation stage ---------- */
 .stagewrap { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
 .stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; }
@@ -110,7 +135,7 @@ input.name { font: inherit; font-size: 22px; padding: 12px 16px; border-radius: 
 /* HUD: bottom-right timer */
 .hud { position: absolute; right: 2cqw; bottom: 2cqw; display: flex; align-items: center; gap: 1.2cqw; z-index: 5; }
 .count { font: 700 1.8cqw "Trebuchet MS"; color: #fff; background: #0008; padding: .5cqw 1cqw; border-radius: 1cqw; }
-.timer { width: 7cqw; height: 7cqw; border-radius: 50%; display: grid; place-items: center; font: 3.4cqw "Bungee", Impact; color: #fff; background: #000c; border: .5cqw solid #fff; }
+.timer { cursor: pointer; padding: 0; width: 7cqw; height: 7cqw; border-radius: 50%; display: grid; place-items: center; font: 3.4cqw "Bungee", Impact; color: #fff; background: #000c; border: .5cqw solid #fff; }
 .timer.hot { background: var(--hot); animation: pulse .5s infinite alternate; }
 @keyframes pulse { to { transform: scale(1.15); } }
 .progress { position: absolute; left: 0; bottom: 0; height: .7cqw; width: 100%; background: #0004; z-index: 5; }

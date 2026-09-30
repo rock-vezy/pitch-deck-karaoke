@@ -1,5 +1,17 @@
-export const STYLE =
-  'early-2000s clip art illustration in the style of glossy Microsoft Office clipart and Encarta CD-ROM encyclopedia images, isolated on a plain white background, bright saturated colors, thick outlines, slightly goofy and deadpan, no text, no words, no letters, no logos';
+// Every deck has its own art style, chosen to rib the idea itself.
+const NO_TEXT = 'no text, no words, no letters, no logos, no signage';
+const styled = s => `${s}, ${NO_TEXT}`;
+export const STYLES = {
+  cartpool: styled('early-2000s clip art illustration in the style of glossy Microsoft Office clipart and Encarta CD-ROM encyclopedia images, isolated on a plain white background, bright saturated colors, thick outlines, slightly goofy and deadpan'),
+  sockmatch: styled('1990s shopping-mall glamour shot portrait photography, soft-focus vaseline-lens glow, airbrushed, pastel laser-beam backdrop, dreamy and overly sincere romantic lighting'),
+  plantdash: styled('polished Silicon Valley startup landing-page flat vector illustration in corporate Memphis style, flat pastel shapes, no outlines, oversized rubbery limbs, blobby abstract shapes, relentlessly cheerful'),
+  pigeons: styled('grainy blurry long-lens surveillance photograph like cryptid or UFO evidence, heavy film grain, motion blur, low light, slightly out of focus, shot from far away through a dirty window'),
+  printer: styled('1950s sci-fi B-movie poster painting with no title lettering, lurid pulp gouache illustration, saturated reds and greens, dramatic low-angle menacing composition, terrified office workers in 1950s clothing'),
+  mondays: styled('1930s surrealist oil painting dreamscape, melting soft shapes, endless empty desert, long dramatic shadows, eerie stillness, muted ochre and blue sky'),
+  snacks: styled('cheesy late-1990s corporate stock photography, overlit glossy studio shot, businesspeople in boxy suits with huge fake smiles, blue gradient backdrop'),
+  microwave: styled('grand Baroque religious oil painting like a 17th-century masterpiece, dramatic chiaroscuro, golden divine light rays from above, cherubs, ornate gilded reverence'),
+  replyall: styled('1980s airline safety card instruction illustration, flat muted colors, simple clean line drawings, expressionless calm people, diagrammatic and emotionless'),
+};
 
 const im = (key, prompt) => ({ key, prompt });
 const CONF = 'Confidential — Do Not Distribute';
@@ -98,7 +110,7 @@ export const DECKS = [
       { layout: 'quad', headline: 'Strategic Framework', axes: { x: ['Crunchy','Soft'], y: ['Healthy','Delicious'] }, dot: { label: 'Us', x: 0.82, y: 0.88 } },
       { layout: 'chart', headline: 'KPIs', chart: { type: 'bar', labels: ['Q1','Q2','Q3','Q4'], values: [40,35,10,0], y: 'Granola bars left' } },
       { layout: 'timeline', headline: 'Roadmap', points: [{ when: 'Q1', what: 'Audit' }, { when: 'Q2', what: 'Pivot to pretzels' }, { when: 'Q4', what: 'Snack singularity' }] },
-      { layout: 'image', headline: 'Org Chart', img: im('snacks-org', 'a corporate org chart diagram where every box is a different cookie') },
+      { layout: 'image', headline: 'Org Chart', img: im('snacks-org', 'a pyramid of cookies stacked like a corporate hierarchy on a boardroom table while businesspeople applaud') },
       { layout: 'image', headline: 'Next Steps', curveball: true, img: im('snacks-next', 'a horse wearing a yellow hard hat') },
     ],
   },

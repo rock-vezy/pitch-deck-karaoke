@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DECKS, STYLE } from '../decks.js';
+import { DECKS, STYLES } from '../decks.js';
 import { CATEGORIES } from '../game.js';
 
 const LAYOUTS = ['title','image','bignumber','chart','quad','redstring','timeline'];
@@ -35,6 +35,7 @@ test('image keys are globally unique', () => {
   assert.equal(new Set(keys).size, keys.length);
 });
 
-test('style forbids text in images', () => {
-  assert.match(STYLE, /no text/i);
+test('every deck has its own style, and every style forbids text', () => {
+  for (const d of DECKS) assert.match(STYLES[d.id] ?? '', /no text/i, d.id);
+  assert.equal(new Set(Object.values(STYLES)).size, DECKS.length);
 });

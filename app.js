@@ -6,7 +6,7 @@ import { createApi } from './api.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 const params = new URLSearchParams(location.search);
-const SLIDE_MS = (Number(params.get('secs')) || 21) * 1000;
+const SLIDE_MS = (Number(params.get('secs')) || 14) * 1000;
 const HOT_S = 5;
 const POLL_MS = 2000;
 const KEY = 'pdk-game-v1';
@@ -61,7 +61,7 @@ function home(name = '') {
   const left = game.pool.length;
   show(`<section class="screen">
     <h1 class="logo">Pitch Deck<br>Karaoke</h1>
-    <p class="muted">7 slides · 21 seconds each · no going back · ${left} deck${left === 1 ? '' : 's'} left</p>
+    <p class="muted">7 slides · 14 seconds each · no going back · ${left} deck${left === 1 ? '' : 's'} left</p>
     <input class="name" id="presenter" placeholder="Presenter name" maxlength="30" value="${esc(name)}">
     <div class="row">
       <button class="btn" id="deal">Deal</button>
@@ -134,7 +134,7 @@ function present(name, deck) {
     timerEl.classList.toggle('hot', left <= HOT_S);
     barEl.style.width = `${((i + t / SLIDE_MS) / total) * 100}%`;
   };
-  // Tapping the timer skips ahead; the next slide gets a fresh 21 seconds.
+  // Tapping the timer skips ahead; the next slide gets a fresh 14 seconds.
   timerEl.onclick = () => { i++; slideStart = performance.now(); frame(); };
   const exitFs = () => { try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch {} };
   const onKey = e => { if (e.key === 'Escape') { cleanup(); exitFs(); home(name); } };

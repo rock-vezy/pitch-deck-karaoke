@@ -10,8 +10,8 @@ Team game. A presenter is dealt a deck they have never seen and must pitch it li
 
 ## Prototype scope
 
-- **9 pre-written decks, 3 per category.** No AI generation in v0 — content is hand-written into the app, so it is instant and can't fail.
-- **No repeats in a session.** Once a deck is presented it leaves the pool. One session = 1 to 9 presenters; headcount is unknown, so judging can start after any number of turns.
+- **12 pre-written decks, 4 per category.** No AI generation in v0 — content is hand-written into the app, so it is instant and can't fail.
+- **No repeats in a session.** Once a deck is presented it leaves the pool. One session = 1 to 12 presenters; headcount is unknown, so judging can start after any number of turns.
 - **Winner is decided by the judges, not the app.** The app shows a recap to help them choose; no scoring, voting or tallying.
 
 ## Categories
@@ -24,11 +24,11 @@ Team game. A presenter is dealt a deck they have never seen and must pitch it li
 
 1. **Deal** — Presenter enters their name, hits "Deal". Up to three cards flip up from the remaining pool, one per category where available (if a category is used up, fill from the others). Each card shows title + one-line teaser. One **Reshuffle** per turn (swaps in other unused decks where possible).
 2. **Pick** — Presenter picks a card. Short "Get ready… 3-2-1" screen.
-3. **Present** — 7 slides × 21 seconds, auto-advance, full screen. Bottom-right countdown; last 5 seconds pulse red. No pause, no back. `Esc` aborts (deck returns to the pool).
+3. **Present** — 7 slides × 14 seconds, auto-advance, full screen. Bottom-right countdown; last 5 seconds pulse red. No pause, no back. `Esc` aborts (deck returns to the pool).
 4. **Applause** — End card with presenter name + deck title, then **Next presenter**. Pool counter shows decks remaining (e.g. "6 decks left").
 5. **Judges' recap** — Available any time via a "Finish & judge" button, and automatically after the 9th deck: a grid of every presenter name + deck title (+ category), headed "Judges, pick your winner." Tapping a tile crowns it with a winner badge (purely visual, for the reveal). "New game" resets the pool.
 
-Total talk time: 2m 27s per presenter.
+Total talk time: 1m 38s per presenter (changed from 21 s to 14 s per slide on 2026-09-30).
 
 ## Slide structures (7 slides each)
 

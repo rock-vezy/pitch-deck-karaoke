@@ -11,6 +11,9 @@ export const STYLES = {
   snacks: styled('cheesy late-1990s corporate stock photography, overlit glossy studio shot, businesspeople in boxy suits with huge fake smiles, blue gradient backdrop'),
   microwave: styled('grand Baroque religious oil painting like a 17th-century masterpiece, dramatic chiaroscuro, golden divine light rays from above, cherubs, ornate gilded reverence'),
   replyall: styled('1980s airline safety card instruction illustration, flat muted colors, simple clean line drawings, expressionless calm people, diagrammatic and emotionless'),
+  linkedpaw: styled('1990s office motivational poster photography with no caption, epic soft-focus golden sunsets, dramatic mountain vistas, soaring eagles in the sky, earnest and inspirational'),
+  ficus: styled('harsh on-camera flash instant Polaroid evidence photo like a 1970s police case file, washed-out faded colors, flash glare, deep hard shadows, grainy'),
+  parking: styled('1990s isometric pixel-art city simulation computer game, chunky visible pixels, bright limited color palette, tiny pixel people, isometric top-down view'),
 };
 
 const im = (key, prompt) => ({ key, prompt });
@@ -59,6 +62,20 @@ export const DECKS = [
     ],
   },
 
+  {
+    id: 'linkedpaw', category: 'startup', title: 'LinkedPaw',
+    teaser: 'LinkedIn, but for dogs',
+    slides: [
+      { layout: 'title', headline: 'LinkedPaw', sub: 'Networking, but make it fetch.', img: im('linkedpaw-title', 'a golden retriever in a suit and tie gazing confidently from a mountaintop') },
+      { layout: 'image', headline: 'The Problem', img: im('linkedpaw-problem', 'a dog standing alone at a networking event holding a tiny drink') },
+      { layout: 'image', headline: 'Our Solution', img: im('linkedpaw-solution', 'a dog and a cat shaking paws across an office desk') },
+      { layout: 'bignumber', headline: 'Market Size', number: '900 Million', sub: 'good boys' },
+      { layout: 'chart', headline: 'Traction', chart: { type: 'line', labels: ['Sit','Stay','Shake','Series A'], values: [2,5,9,80], y: 'Endorsements' } },
+      { layout: 'image', headline: 'The Team', img: im('linkedpaw-team', 'three dogs in business casual clothes standing heroically on a cliff edge') },
+      { layout: 'image', headline: 'The Ask', curveball: true, img: im('linkedpaw-ask', 'a single flamingo standing in a snowy field') },
+    ],
+  },
+
   // ---------- LIGHT-HEARTED CONSPIRACY ----------
   {
     id: 'pigeons', category: 'conspiracy', title: "Birds Aren't Bullish",
@@ -100,6 +117,20 @@ export const DECKS = [
     ],
   },
 
+  {
+    id: 'ficus', category: 'conspiracy', title: 'The Ficus Swap',
+    teaser: 'The office plant was replaced overnight, and nobody noticed',
+    slides: [
+      { layout: 'title', headline: 'The Ficus Swap', sub: HIDE, img: im('ficus-title', 'an office ficus plant in a corner of an empty office at night') },
+      { layout: 'image', headline: 'What We Were Told', img: im('ficus-told', 'two identical potted ficus plants side by side on an office carpet') },
+      { layout: 'chart', headline: 'The Evidence', chart: { type: 'bar', labels: ['Monday','Tuesday'], values: [412,413], y: 'Leaves counted' } },
+      { layout: 'redstring', headline: 'Connecting the Dots', notes: ['Night janitor','The new mug','Leaf #413','Facilities?'] },
+      { layout: 'timeline', headline: 'The Timeline', points: [{ when: 'Mon 5pm', what: 'Normal ficus' }, { when: 'Mon 11pm', what: 'Van spotted' }, { when: 'Tue 9am', what: 'Too normal ficus' }] },
+      { layout: 'image', headline: 'Who Benefits?', img: im('ficus-benefits', 'a potted ficus plant wearing a trench coat and fedora sneaking down an office hallway') },
+      { layout: 'image', headline: 'Wake Up', curveball: true, img: im('ficus-wake', 'a raccoon playing a grand piano') },
+    ],
+  },
+
   // ---------- SERIOUS BUSINESS ----------
   {
     id: 'snacks', category: 'business', title: 'Snack Drawer Realignment',
@@ -138,6 +169,19 @@ export const DECKS = [
       { layout: 'timeline', headline: 'Roadmap', points: [{ when: '2026', what: 'Awareness' }, { when: '2027', what: 'Acceptance' }, { when: '2030', what: 'Carrier pigeons' }] },
       { layout: 'image', headline: 'Org Chart', img: im('replyall-org', 'a cat in a business suit sitting at the head of a boardroom table') },
       { layout: 'image', headline: 'Next Steps', curveball: true, img: im('replyall-next', 'a volcano wearing a party hat') },
+    ],
+  },
+  {
+    id: 'parking', category: 'business', title: 'Operation Parking Spot',
+    teaser: 'A holistic framework for who gets the spot by the door',
+    slides: [
+      { layout: 'title', headline: 'Operation Parking Spot', sub: CONF, img: im('parking-title', 'one empty glowing parking space right next to an office building entrance') },
+      { layout: 'image', headline: 'Executive Summary', img: im('parking-summary', 'a crowd of office workers sprinting across a parking lot toward a single empty space') },
+      { layout: 'quad', headline: 'Strategic Framework', axes: { x: ['Early','Late'], y: ['Humble','Huge truck'] }, dot: { label: 'Us', x: 0.15, y: 0.9 } },
+      { layout: 'chart', headline: 'KPIs', chart: { type: 'bar', labels: ['Q1','Q2','Q3','Q4'], values: [12,19,31,58], y: 'Door dings reported' } },
+      { layout: 'timeline', headline: 'Roadmap', points: [{ when: 'Phase 1', what: 'Paint lines' }, { when: 'Phase 2', what: 'Lottery' }, { when: 'Phase 3', what: 'Thunderdome' }] },
+      { layout: 'image', headline: 'Org Chart', img: im('parking-org', 'cars stacked on top of each other in a tall pyramid in a parking lot') },
+      { layout: 'image', headline: 'Next Steps', curveball: true, img: im('parking-next', 'a hot air balloon shaped like a teapot floating over a city') },
     ],
   },
 ];

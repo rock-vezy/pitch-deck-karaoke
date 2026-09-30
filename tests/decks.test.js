@@ -6,10 +6,10 @@ import { CATEGORIES } from '../game.js';
 const LAYOUTS = ['title','image','bignumber','chart','quad','redstring','timeline'];
 const words = s => s.trim().split(/\s+/).length;
 
-test('9 decks, 3 per category, unique ids', () => {
-  assert.equal(DECKS.length, 9);
-  for (const c of CATEGORIES) assert.equal(DECKS.filter(d => d.category === c).length, 3);
-  assert.equal(new Set(DECKS.map(d => d.id)).size, 9);
+test('12 decks, 4 per category, unique ids', () => {
+  assert.equal(DECKS.length, 12);
+  for (const c of CATEGORIES) assert.equal(DECKS.filter(d => d.category === c).length, 4);
+  assert.equal(new Set(DECKS.map(d => d.id)).size, 12);
 });
 
 for (const d of DECKS) {

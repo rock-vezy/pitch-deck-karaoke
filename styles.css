@@ -1,19 +1,20 @@
+@charset "utf-8";
 :root {
   --bg: #1b1b2f; --fg: #fdfdfd; --muted: #b9b9d0; --accent: #ffcc00; --hot: #ff2d2d;
   --startup-a: #ff5f6d; --startup-b: #ffc371;
   --cork: #b5835a; --manila: #f3dfa2; --string: #d11;
   --beige: #efe6d2; --navy: #1f3a93;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #10101c; } }
-:root[data-theme="dark"] { --bg: #10101c; }
+/* Deliberately single-theme: a dark "game show" room in both host themes. */
+:root { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { background: var(--bg); color: var(--fg); font-family: "Trebuchet MS", Verdana, sans-serif; overflow-x: hidden; }
-#app { min-height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: "Trebuchet MS", Verdana, sans-serif; overflow: hidden; }
+#app { height: 100%; overflow-y: auto; }
 
 /* ---------- menu screens ---------- */
-.screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px 16px; text-align: center; }
+.screen { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px 16px; text-align: center; }
 .logo { font-family: "Bungee", Impact, sans-serif; font-size: clamp(34px, 8vw, 84px); line-height: 1; margin: 0;
   background: linear-gradient(180deg, #fff200, #ff7b00 55%, #ff1e56); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(3px 4px 0 #000); }
@@ -23,6 +24,8 @@ input.name { font: inherit; font-size: 22px; padding: 12px 16px; border-radius: 
   background: linear-gradient(180deg, #fff6a8, var(--accent)); box-shadow: 0 5px 0 #b38f00, 0 8px 18px #0006; }
 .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b38f00; }
 .btn.ghost { background: transparent; color: var(--muted); box-shadow: none; border: 2px solid var(--muted); font-size: 16px; padding: 10px 18px; }
+.btn:focus-visible, .card:focus-visible, .tile:focus-visible, input.name:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn.armed { border-color: var(--hot); color: #fff; background: var(--hot); }
 .btn:disabled { opacity: .4; cursor: default; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
@@ -68,7 +71,7 @@ input.name { font: inherit; font-size: 22px; padding: 12px 16px; border-radius: 
 .chart .pt { fill: var(--accent); stroke: #000; stroke-width: 3; }
 .chart .xl { font: 700 20px "Trebuchet MS"; text-anchor: middle; fill: currentColor; }
 .chart .yl { font: 700 20px "Trebuchet MS"; text-anchor: middle; fill: currentColor; }
-.quad { position: relative; flex: 1; margin: 2cqw 8cqw 5cqw 16cqw; border-left: 4px solid currentColor; border-bottom: 4px solid currentColor;
+.quad { position: relative; flex: 1; margin: 2cqw 16cqw 6cqw 16cqw; border-left: 4px solid currentColor; border-bottom: 4px solid currentColor;
   background: linear-gradient(currentColor, currentColor) 50% 0 / 2px 100% no-repeat, linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat; }
 .quad .ax { position: absolute; font: 700 2.2cqw "Trebuchet MS"; }
 .quad .x0 { bottom: -3.6cqw; left: 0; } .quad .x1 { bottom: -3.6cqw; right: 0; }

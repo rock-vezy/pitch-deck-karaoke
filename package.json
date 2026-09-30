@@ -1,0 +1,6 @@
+{
+  "name": "pitch-deck-karaoke",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

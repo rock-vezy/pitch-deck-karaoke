@@ -6,7 +6,7 @@ function fakeFetch(body = [], status = 200) {
   const calls = [];
   const fn = async (url, opts) => {
     calls.push({ url, ...opts });
-    return { ok: status < 300, status, json: async () => body, text: async () => JSON.stringify(body) };
+    return { ok: status < 300, status, json: async () => body, text: async () => (body == null ? '' : JSON.stringify(body)) };
   };
   fn.calls = calls;
   return fn;
@@ -55,4 +55,10 @@ test('votes skips the request for no rounds', async () => {
 test('errors carry the status', async () => {
   const api = createApi({ url: 'https://x.supabase.co', key: 'k', fetch: fakeFetch({ message: 'no' }, 401) });
   await assert.rejects(api.latestRound('ABCD'), /401/);
+});
+
+test('an empty 200 reply (a changed vote) counts as success', async () => {
+  const fetch = async () => ({ ok: true, status: 200, text: async () => '', json: async () => { throw new SyntaxError('Unexpected end of JSON input'); } });
+  const api = createApi({ url: 'https://x.supabase.co', key: 'k', fetch });
+  assert.equal(await api.vote('r1', 'v1', 6), null);
 });

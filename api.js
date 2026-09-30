@@ -6,8 +6,9 @@ export function createApi({ url, key, fetch = globalThis.fetch.bind(globalThis) 
 
   async function req(path, opts = {}) {
     const res = await fetch(`${base}/${path}`, { ...opts, headers: { ...auth, ...opts.headers } });
-    if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
-    return res.status === 201 || res.status === 204 ? null : res.json();
+    const text = await res.text();
+    if (!res.ok) throw new Error(`Supabase ${res.status}: ${text}`);
+    return text ? JSON.parse(text) : null; // inserts, updates and closes can reply with no body
   }
   const post = (path, body, prefer) =>
     req(path, { method: 'POST', headers: { Prefer: prefer }, body: JSON.stringify(body) });

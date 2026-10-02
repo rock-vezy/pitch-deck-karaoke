@@ -1,2 +1,5 @@
 raw/
 .DS_Store
+brag-output*/
+_site/
+node_modules/

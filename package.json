@@ -2,5 +2,14 @@
   "name": "pitch-deck-karaoke",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test" }
+  "description": "Party game: pitch a startup deck you've never seen while everyone else scores you from their phone.",
+  "license": "GPL-3.0-only",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs _site",
+    "dev": "python3 -m http.server 8777 --bind 127.0.0.1",
+    "dev:voting": "python3 dev/mock-supabase.py",
+    "manifest": "node scripts/manifest.js"
+  }
 }

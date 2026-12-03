@@ -27,4 +27,6 @@ See [AGENTS.md → Adding a deck](AGENTS.md#adding-a-deck). It takes about 4–5
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+Code: MIT. See [LICENSE](LICENSE).
+
+The deck images in `assets/` were AI-generated. Use them as you like, as-is; no warranty about their copyright status in your jurisdiction.

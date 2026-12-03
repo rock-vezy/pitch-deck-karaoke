@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Party game: pitch a startup deck you've never seen while everyone else scores you from their phone.",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",

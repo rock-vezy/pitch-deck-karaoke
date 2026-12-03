@@ -10,7 +10,7 @@ Read this file before changing or deploying anything.
 
 | Path | What it is |
 |---|---|
-| `index.html`, `styles.css` | Page shell and all styling. `noindex` meta tags live in `index.html`. |
+| `index.html`, `styles.css` | Page shell and all styling. The meta description and the RVezy credit footer live in `index.html`. |
 | `app.js` | Screens, slide timer, host voting flow, and the judge's phone view (`?room=CODE`). DOM only. |
 | `game.js` | Pure session logic: room code, deck pool, dealing, turns. |
 | `decks.js` | All deck content (`DECKS`) and one art style per deck (`STYLES`). |
@@ -61,13 +61,13 @@ Each step is marked **[agent]** or **[human]**. A human must handle account crea
    ```bash
    SITE=https://<owner>.github.io/<repo>/
    curl -s -o /dev/null -w "%{http_code}\n" "$SITE"      # 200
-   curl -s "$SITE" | grep -c 'name="robots" content="noindex'     # 1
+   curl -s "$SITE" | grep -c 'class="credit"'                     # 1 (RVezy credit link)
    curl -s "$SITE/config.js" | grep -c supabase.co                # 1 if voting is on
    curl -s -o /dev/null -w "%{http_code}\n" "$SITE/assets/cartpool-title.jpg"   # 200
    ```
    Then open the site in a browser and play one turn with `?secs=2`, with a second tab open at `?room=<code>`. Check that the vote count goes up, that closing the vote shows the average, and that the scoreboard ranks the presenter.
 
-Search engines: the page carries `noindex, nofollow` meta tags, and that's what keeps it out of search results. `robots.txt` is shipped too, but crawlers ignore it on a `github.io/<repo>/` path. It only counts on a custom domain.
+Search engines: the page is meant to be indexed. It has a meta description, `robots.txt` allows everything, and the footer carries a followed link to rvezy.com. Don't add `noindex`/`nofollow` or a `rel="nofollow"` on that link. (`robots.txt` only takes effect on a custom domain; crawlers ignore it on a `github.io/<repo>/` path.)
 
 ## Adding a deck
 
@@ -103,3 +103,4 @@ If a category gets a fifth deck, update the count assertion in `tests/decks.test
 - **Supabase can reply with an empty 2xx body** (inserts, updates, a changed vote). `api.js` treats an empty body as success. Don't call `res.json()` blindly.
 - **The page avoids `confirm()`.** "New game" uses a tap-twice button instead.
 - **If Supabase is unreachable, the game falls back to the tap-to-crown screen.** Never block a turn on the network.
+- **The credit footer stays small, centred and at the bottom.** It reads "Brought to you by the marketing team at RVezy – RV Rental Marketplace", linking to https://www.rvezy.com/. It's in static HTML so crawlers see it without running scripts. The presentation stage covers it, and the game stays the main thing on every screen.
